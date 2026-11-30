@@ -18,8 +18,8 @@ class TimingPolicy:
     """Measurement settings shared by kernels in a performance comparison.
 
     Counts must be positive integers. Backends may reject unsupported settings:
-    CUDA defaults to cold L2 with CUPTI, while HIP and Ascend event timing use
-    ``cold_l2=False`` and reject cold-cache requests.
+    CUDA defaults to cold L2 with CUPTI, while HIP, Ascend and Cambricon MLU
+    event timing use ``cold_l2=False`` and reject cold-cache requests.
 
     Attributes:
         warmup: Untimed calls before sampling each trial.
@@ -88,8 +88,8 @@ def bench(
     """Detect a backend, check the kernel target, and measure its latency.
 
     This performs timing only; use the evaluation service for correctness and
-    acceptance. CUDA uses CUPTI kernel-activity samples. HIP and Ascend measure
-    current-stream event intervals without a cold-L2 guarantee.
+    acceptance. CUDA uses CUPTI kernel-activity samples. HIP, Ascend and MLU
+    measure current-stream event intervals without a cold-L2 guarantee.
 
     Args:
         fn: Kernel already built into a callable, with a resolvable problem.

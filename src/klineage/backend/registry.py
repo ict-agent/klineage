@@ -7,10 +7,11 @@ from .ascend import AscendBackend
 from .cuda import CudaBackend
 from .hip import HipBackend
 from .kernel import Backend
+from .mlu import MluBackend
 from .timing import TimingPolicy
 
 BACKEND_ENV = "KLINEAGE_BACKEND"
-REGISTERED_BACKENDS = [CudaBackend(), HipBackend(), AscendBackend()]
+REGISTERED_BACKENDS = [CudaBackend(), HipBackend(), AscendBackend(), MluBackend()]
 
 
 def backends() -> tuple[Backend, ...]:
@@ -131,4 +132,6 @@ def detect_backend() -> Backend:
             continue
         if available:
             return backend
-    raise RuntimeError("No supported CUDA, Hygon HIP, or Ascend device is available")
+    raise RuntimeError(
+        "No supported CUDA, Hygon HIP, Ascend or Cambricon MLU device is available"
+    )

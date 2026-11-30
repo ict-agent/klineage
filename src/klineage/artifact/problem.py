@@ -33,6 +33,8 @@ DEFINITION_FILE = "definition.json"
 WORKLOADS_FILE = "workloads.jsonl"
 TARGET_FILE = "target.json"
 STRIDES_METADATA = "klineage.strides"
+#: Devices whose generator and safetensors support vary; inputs are staged on CPU.
+STAGED_DEVICES = frozenset(("npu", "mlu"))
 
 
 class InputSource(StrEnum):
@@ -163,15 +165,15 @@ def trace_inputs(
     import torch
     from safetensors import safe_open
 
-    from klineage.backend import get_backend
+    from klineage.backend import platform_backend
 
-    # Stage NPU inputs on CPU; generator and safetensors device support vary by release.
+    # Stage vendor inputs on CPU; generator and safetensors device support vary by release.
     target = str(device)
-    on_npu = target.split(":", 1)[0] == "npu"
+    on_npu = target.split(":", 1)[0] in STAGED_DEVICES
     if on_npu:
         from klineage.backend.runtime import load_torch
 
-        load_torch(get_backend("ascendc"))
+        load_torch(platform_backend(target))
     source_device = "cpu" if on_npu else target
     generator = torch.Generator(device=source_device).manual_seed(seed)
     inputs = {}

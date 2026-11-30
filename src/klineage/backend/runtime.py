@@ -46,6 +46,8 @@ if TYPE_CHECKING:
 
 IMPORT_LOCK = threading.RLock()
 DEVICE_ROOT = Path("/dev")
+# Vendor runtimes that register a device with PyTorch on import.
+DEVICE_PLUGINS = {"npu": "torch_npu", "mlu": "torch_mlu"}
 
 
 class OutputStyle(StrEnum):
@@ -122,8 +124,9 @@ def load_torch(backend):
         raise RuntimeError("CUDA backend cannot use HIP-enabled PyTorch")
     if backend.kind == BackendKind.HYGON and not hip:
         raise RuntimeError("Hygon backend requires HIP-enabled DTK PyTorch")
-    if backend.device_type == "npu":
-        importlib.import_module("torch_npu")
+    plugin = DEVICE_PLUGINS.get(backend.device_type)
+    if plugin:
+        importlib.import_module(plugin)
     return torch
 
 
@@ -611,7 +614,7 @@ def bench_events(fn, *, backend, args=(), policy=None):
 
     policy = policy or TimingPolicy(cold_l2=False)
     if policy.cold_l2:
-        raise ValueError("cold_l2 is unsupported by HIP/NPU event timing")
+        raise ValueError("cold_l2 is unsupported by HIP/NPU/MLU event timing")
     if not callable(fn):
         raise TypeError("fn must be callable")
     runtime, torch = device_runtime(backend), load_torch(backend)

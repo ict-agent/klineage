@@ -483,6 +483,7 @@ class BackendTests(unittest.TestCase):
             ("cuda", "nvidia-sm90-cuda13", BackendKind.CUDA, "cuda"),
             ("hip", "hygon-gfx928-hip6", BackendKind.HYGON, "cuda"),
             ("ascendc", "ascend-910b", BackendKind.ASCEND, "npu"),
+            ("bangc", "cambricon-mlu580", BackendKind.MLU, "mlu"),
         ):
             with self.subTest(language=language):
                 backend = get_backend(language, platform)
@@ -495,6 +496,7 @@ class BackendTests(unittest.TestCase):
             ("hip", "nvidia-sm90"),
             ("cuda", "hygon-gfx928"),
             ("ascendc", "nvidia-sm90"),
+            ("bangc", "nvidia-sm90"),
             ("python", "unknown"),
         ):
             with (
@@ -504,17 +506,20 @@ class BackendTests(unittest.TestCase):
                 get_backend(language, platform)
 
     def test_detection_uses_info(self):
-        cuda, hip, ascend = backends()
+        cuda, hip, ascend, mlu = backends()
+        unavailable = {"available": False}
         with (
             patch.object(type(cuda), "info", side_effect=RuntimeError("wrong torch")),
             patch.object(type(hip), "info", return_value={"available": True}),
-            patch.object(type(ascend), "info", return_value={"available": False}),
+            patch.object(type(ascend), "info", return_value=unavailable),
+            patch.object(type(mlu), "info", return_value=unavailable),
         ):
             self.assertIs(detect_backend(), hip)
         with (
-            patch.object(type(cuda), "info", return_value={"available": False}),
-            patch.object(type(hip), "info", return_value={"available": False}),
-            patch.object(type(ascend), "info", return_value={"available": False}),
+            patch.object(type(cuda), "info", return_value=unavailable),
+            patch.object(type(hip), "info", return_value=unavailable),
+            patch.object(type(ascend), "info", return_value=unavailable),
+            patch.object(type(mlu), "info", return_value=unavailable),
             self.assertRaises(RuntimeError),
         ):
             detect_backend()

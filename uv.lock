@@ -5,6 +5,7 @@ conflicts = [[
     { package = "klineage", extra = "ascend" },
     { package = "klineage", extra = "cuda" },
     { package = "klineage", extra = "hygon" },
+    { package = "klineage", extra = "mlu" },
 ]]
 
 [[package]]
@@ -508,6 +509,10 @@ hygon = [
     { name = "numpy" },
     { name = "torch", version = "2.9.0+das.opt1.dtk2604", source = { registry = "https://pypi.sourcefind.cn/release/dtk/+simple/" } },
 ]
+mlu = [
+    { name = "ninja" },
+    { name = "numpy" },
+]
 
 [package.dev-dependencies]
 docs = [
@@ -524,8 +529,10 @@ requires-dist = [
     { name = "jinja2", specifier = ">=3.1,<4" },
     { name = "ninja", marker = "extra == 'cuda'", specifier = ">=1.13,<2" },
     { name = "ninja", marker = "extra == 'hygon'", specifier = ">=1.13,<2" },
+    { name = "ninja", marker = "extra == 'mlu'", specifier = ">=1.13,<2" },
     { name = "numpy", marker = "extra == 'ascend'", specifier = ">=1.26,<3" },
     { name = "numpy", marker = "extra == 'hygon'", specifier = ">=1.26,<3" },
+    { name = "numpy", marker = "extra == 'mlu'", specifier = ">=1.26,<3" },
     { name = "pyyaml", specifier = ">=6,<7" },
     { name = "safetensors", specifier = ">=0.4,<1" },
     { name = "torch", marker = "extra == 'ascend'", specifier = "==2.9.0+cpu", index = "https://download.pytorch.org/whl/cpu", conflict = { package = "klineage", extra = "ascend" } },
@@ -533,7 +540,7 @@ requires-dist = [
     { name = "torch", marker = "extra == 'hygon'", specifier = "==2.9.0+das.opt1.dtk2604", index = "https://pypi.sourcefind.cn/release/dtk/+simple/", conflict = { package = "klineage", extra = "hygon" } },
     { name = "torch-npu", marker = "extra == 'ascend'", specifier = "==2.9.0" },
 ]
-provides-extras = ["cuda", "ascend", "hygon"]
+provides-extras = ["cuda", "ascend", "hygon", "mlu"]
 
 [package.metadata.requires-dev]
 docs = [
@@ -630,7 +637,7 @@ version = "1.6.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
-    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-cuda') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-hygon') or (extra == 'extra-8-klineage-cuda' and extra == 'extra-8-klineage-hygon')" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-cuda') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-hygon') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-mlu') or (extra == 'extra-8-klineage-cuda' and extra == 'extra-8-klineage-hygon') or (extra == 'extra-8-klineage-cuda' and extra == 'extra-8-klineage-mlu') or (extra == 'extra-8-klineage-hygon' and extra == 'extra-8-klineage-mlu')" },
     { name = "ghp-import" },
     { name = "jinja2" },
     { name = "markdown" },
@@ -965,7 +972,7 @@ version = "1.31.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "apache-tvm-ffi" },
-    { name = "nvidia-cutlass-dsl", extra = ["cu13"], marker = "extra == 'extra-8-klineage-cuda' or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-hygon')" },
+    { name = "nvidia-cutlass-dsl", extra = ["cu13"], marker = "extra == 'extra-8-klineage-cuda' or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-hygon') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-mlu') or (extra == 'extra-8-klineage-hygon' and extra == 'extra-8-klineage-mlu')" },
 ]
 wheels = [
     { url = "https://files.pythonhosted.org/packages/bf/4b/ba084b26c9709b05446642413aa4bbb1056fe00af7f99e356a3cf24774d6/nvidia_cudnn_frontend-1.31.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl", hash = "sha256:47d1a5432f59a2a7d0f903727c0d244e1413a20686b98d8e3890919c5d82a508", size = 9970357, upload-time = "2026-10-08T18:05:50.547Z" },
@@ -1508,7 +1515,7 @@ version = "2.14.1+cu130"
 source = { registry = "https://download.pytorch.org/whl/cu130" }
 dependencies = [
     { name = "cuda-bindings", marker = "python_full_version < '3.15' and sys_platform == 'linux'" },
-    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-8-klineage-cuda') or (extra == 'extra-8-klineage-cuda' and extra == 'extra-8-klineage-hygon') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-cuda') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-hygon')" },
+    { name = "cuda-toolkit", extra = ["cublas", "cudart", "cufft", "cufile", "cupti", "curand", "cusolver", "cusparse", "nvjitlink", "nvrtc", "nvtx"], marker = "(sys_platform == 'linux' and extra == 'extra-8-klineage-cuda') or (extra == 'extra-8-klineage-cuda' and extra == 'extra-8-klineage-hygon') or (extra == 'extra-8-klineage-cuda' and extra == 'extra-8-klineage-mlu') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-cuda') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-hygon') or (extra == 'extra-8-klineage-ascend' and extra == 'extra-8-klineage-mlu') or (extra == 'extra-8-klineage-hygon' and extra == 'extra-8-klineage-mlu')" },
     { name = "filelock" },
     { name = "fsspec" },
     { name = "jinja2" },

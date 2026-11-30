@@ -15,8 +15,8 @@ From the repository root, install the CLI with one backend:
 uv tool install '.[cuda]' --python 3.12
 ```
 
-Use `.[ascend]` or `.[hygon]` for those backends. Each extra installs its Python
-dependencies; configure the matching system driver and toolchain separately.
+Use `.[ascend]`, `.[hygon]` or `.[mlu]` for those backends. Each extra installs its
+Python dependencies; configure the matching system driver and toolchain separately.
 See [runtime requirements](docs/getting-started.md).
 If the commands are not on PATH, run `uv tool update-shell` and reopen the terminal.
 

@@ -39,8 +39,8 @@ device availability. Register external backends before loading their kernels.
 
 ## Built-in implementations
 
-CUDA, HIP and Ascend share `Kernel.load_kernel()` and define their own layouts,
-builders and timing providers.
+CUDA, HIP, Ascend and Cambricon MLU share `Kernel.load_kernel()` and define
+their own layouts, builders and timing providers.
 
 ::: klineage.backend.cuda.CudaKernel
 
@@ -53,3 +53,7 @@ builders and timing providers.
 ::: klineage.backend.ascend.AscendKernel
 
 ::: klineage.backend.ascend.AscendBackend
+
+::: klineage.backend.mlu.MluKernel
+
+::: klineage.backend.mlu.MluBackend

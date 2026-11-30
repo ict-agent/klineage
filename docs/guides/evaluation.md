@@ -58,7 +58,7 @@ incomplete problems are rejected. Existing `target.json` metadata takes preceden
 when loading a problem; otherwise the service queries its backend for the target.
 
 Run one service per device configuration, with separate environments for CUDA,
-HIP and Ascend. A visibility variable selects devices within the runtime;
+HIP, Ascend and Cambricon MLU. A visibility variable selects devices within the runtime;
 `--device-node` supplies access to them. Headers mounted in an agent's repository
 must also be available to the evaluator if compilation needs them.
 

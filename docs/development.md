@@ -91,6 +91,7 @@ providers, so they require Linux/bubblewrap but no paid model access. Set
 `KLINEAGE_CUDA_TESTS=1` in a configured CUDA environment for native CUDA tests.
 For Ascend, use `KLINEAGE_ASCEND_TESTS=1` and `ASCEND_ARCH`, with
 `ASCEND_RT_VISIBLE_DEVICES` selecting the controller's NPU. The sandbox mounts
-the active physical device and remaps it to logical device 0. New backends
-also need the
+the active physical device and remaps it to logical device 0. For Cambricon MLU,
+use `KLINEAGE_MLU_TESTS=1` with `MLU_VISIBLE_DEVICES` selecting the card.
+New backends also need the
 [hardware checks](guides/extending.md#check-the-implementation).

@@ -20,6 +20,7 @@ class BackendKind(StrEnum):
     CUDA = "cuda"
     HYGON = "hygon"
     ASCEND = "ascend"
+    MLU = "mlu"
 
 
 class Backend(ABC):

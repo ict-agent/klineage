@@ -22,7 +22,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument(
-        "--backend", required=True, help="Backend language, e.g. cuda, hip or ascendc"
+        "--backend", required=True, help="Backend language, e.g. cuda, hip, ascendc or bangc"
     )
     parser.add_argument(
         "--problem",

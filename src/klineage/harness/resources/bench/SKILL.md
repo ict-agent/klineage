@@ -76,8 +76,9 @@ must be corrected or replaced by an accepted result.
 
 Get a correct, measured implementation before spending the remaining budget on
 profiling. With available devices and tools, use `ncu` for CUDA, `msprof op` or
-`msprof` for Ascend, or the relevant HIP profiler to investigate a specific
-question. The AscendC skill provides commands and device-access requirements.
+`msprof` for Ascend, `cnperf-cli` or `cnperf` for Cambricon MLU, or the relevant
+HIP profiler to investigate a specific question. The AscendC and BANG C skills
+provide commands and device-access requirements.
 Put scripts, binaries and reports in `workspace/`. `Kernel.load_kernel()` can
 build a callable for local diagnostics.
 

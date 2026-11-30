@@ -140,7 +140,9 @@ MMA, async pipeline, swizzle, or persistent scheduler. ABI checks, bounds checks
 ordinary parallel execution, and numerically required rounding remain necessary.
 For AscendC, establish the simplest legal implementation on its execution units;
 required local-memory transfers or Cube/vector instructions are not removable merely
-because a CUDA scalar baseline lacks them. For other operators, justify the
+because a CUDA scalar baseline lacks them. For BANG C, the simplest legal
+implementation uses scalar loads and arithmetic per task; GDRAM-to-NRAM transfers
+and required barriers remain. For other operators, justify the
 equivalent direct implementation from source.
 Preserve required numerical behavior even when it needs scalar reduction grouping.
 Explain this audit in the final response; a step number or failed attempt is not completion evidence.

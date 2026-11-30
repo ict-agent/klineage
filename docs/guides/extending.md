@@ -211,8 +211,8 @@ in `details["policy"]`, plus evidence such as the provider version or stream
 scope. Reject unsupported measurement policies explicitly.
 
 CUDA provides a working example in
-[CUDA implementation](../concepts/backends.md#cuda-implementation). HIP and Ascend
-use current-stream events and reject cold-L2 requests.
+[CUDA implementation](../concepts/backends.md#cuda-implementation). HIP, Ascend
+and Cambricon MLU use current-stream events and reject cold-L2 requests.
 
 ### Register the backend
 

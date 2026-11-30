@@ -19,6 +19,13 @@ Replace `cuda` with the extra for your device; these extras are mutually exclusi
 | `cuda` | PyTorch 2.14.x from the CUDA 13.0 index, FlashInfer 0.7, CUPTI 13.0, Ninja | Compatible NVIDIA driver, CUDA toolkit and C++ compiler |
 | `ascend` | CPU PyTorch 2.9.0, `torch-npu` 2.9.0, NumPy | Ascend driver, CANN 8.5 and a C++17 toolchain |
 | `hygon` | PyTorch `2.9.0+das.opt1.dtk2604`, NumPy, Ninja | Hygon driver and DTK 26.04 |
+| `mlu` | NumPy, Ninja; install PyTorch and `torch_mlu` from the Cambricon release image | Cambricon driver and Neuware with cncc |
+
+The `mlu` extra only adds NumPy and Ninja because `torch_mlu` is not on PyPI.
+Install KLineage into the Cambricon release image's environment, which already
+holds the matching PyTorch and `torch_mlu`: `uv pip install '.[mlu]'` (or `pip`).
+Start the image with `--device /dev/cambricon_dev<N> --device /dev/cambricon_ctl`
+and `-e MLU_VISIBLE_DEVICES=<N>`.
 
 ## Configure model access
 

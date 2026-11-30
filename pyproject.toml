@@ -23,9 +23,14 @@ hygon = [
     "numpy>=1.26,<3",
     "ninja>=1.13,<2",
 ]
+# PyTorch and torch_mlu come from the Cambricon release image, not PyPI.
+mlu = [
+    "numpy>=1.26,<3",
+    "ninja>=1.13,<2",
+]
 
 [tool.uv]
-conflicts = [[{ extra = "cuda" }, { extra = "ascend" }, { extra = "hygon" }]]
+conflicts = [[{ extra = "cuda" }, { extra = "ascend" }, { extra = "hygon" }, { extra = "mlu" }]]
 
 [tool.uv.sources]
 torch = [
